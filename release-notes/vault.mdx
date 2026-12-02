@@ -5,6 +5,39 @@ description: >-
   policies, async workflows, and admin improvements. Use these notes to
   understand behavior changes before upgrading or adopting new features.
 ---
+<Update label="Dec 2026" description="v10.0.0" tags={["Major Release"]}>
+  ## **Tokenisation Masking API:**
+
+  - **File masking:** send PDF, Word, text, and image files and get the text back with personal and financial data masked.
+  - **More control over detection**: choose how thoroughly each request is analysed.
+  - **Choice over excluded entities:** decide whether entities your policy excludes are reported back to you.
+  - **Changes to file requests**: a new required `file_bytes` field and a separate status endpoint for file jobs. Each API is described in full on its own page.
+
+  ### What's Improved
+
+  - **File masking:** mask PDF files (text-based, scanned and mixed pages), Word documents (DOCX and DOC), plain text files and images (PNG, JPG, JPEG, BMP, TIF and TIFF), not just text.
+  - **Larger files**: send files of up to 2 MiB in a single request, or stream files of up to 10 MiB so they are processed as they arrive.
+  - **Streamed results:** receive results of any size as a streamed response.
+  - **Adjustable detection**: set the effort of each request to medium or high, depending on how thorough the analysis needs to be.
+  - **Excluded entity reporting:** entities your policy excludes are never masked, and you now choose whether they are reported back, with their value, type and position in the text.
+  - **Lighter status checks**: file jobs have their own status endpoint that returns just the status by default; fetch the full result once the job is complete.
+  - **Complete uploads**: the new `file_bytes` field confirms the whole file has arrived before processing starts.
+  - **Clearer validation**: invalid requests, such as mixed text and file items or unsupported file types, are rejected immediately with a clear reason.
+
+  ## **MetaData API:**
+
+  - **Change tags in one place:** update the tags shown around masked data (for example `<PER>`) once, and every policy uses them.
+  - **Manage separators:** see and change the characters used inside values, such as the dashes in an ID number.
+  - **Group data types:** see and change how detected data, like first and last names, is grouped (for example under "Person").
+  - **Automatic file clean-up:** choose how long data from file masking is kept before it is deleted.
+
+  ### What's Improved
+
+  - **Your custom settings are safe:** tags you set for one policy are not overwritten by changes made for all policies.
+  - **Same value, same masked value:** a value is now masked the same way in all your policies, so it is easier to match.
+  - **Clearer messages:** when something is wrong, the message tells you exactly what to fix.
+</Update>
+
 <Update label="Sep 2026" description="v9.0.0" tags={["Enhancement"]}>
   ### PII Detection & Performance Enhancements
 
