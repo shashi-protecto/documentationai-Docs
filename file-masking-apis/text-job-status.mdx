@@ -1,138 +1,96 @@
 ---
-title: "Text Job Status"
-description: "Check the status of submitted text masking jobs using their tracking IDs and retrieve results when the jobs complete."
+title: Text Job Status
+description: >-
+  Check the status of submitted text masking jobs using their tracking IDs and
+  retrieve results when the jobs complete.
 ---
-
 ## Check text masking jobs
 
-Use tracking IDs to check the status of one or more jobs submitted through [Mask Text (Async)](/file-masking-apis/mask-text-async). Retrieve the results when the jobs complete.
+Use one or more tracking IDs to check jobs submitted through [Mask Text (Async)](/file-masking-apis/mask-text-async). Call the endpoint until each job is `SUCCESS` or `FAILED`.
+
+File jobs submitted to `PUT /mask/file/async` use `PUT /mask/file/async-status` instead.
 
 ## Endpoint
 
-| Method | URL |
-| --- | --- |
-| PUT | `{baseurl}/api/vault/async-status` |
+| Method | Route                          | Headers                                      |
+| ------ | ------------------------------ | -------------------------------------------- |
+| PUT    | `{baseurl}/vault/async-status` | `Authorization: Bearer <vault-user-api-key>` |
 
 ## Request body
 
-<ParamField body="status" param-type="array" required="true">
+| Field                  | Type   | Required | Description                                  |
+| ---------------------- | ------ | -------- | -------------------------------------------- |
+| `status`               | array  | Yes      | The jobs to check.                           |
+| `status[].tracking_id` | string | Yes      | A tracking ID returned by `PUT /mask/async`. |
 
-List of tracking IDs to check.
+### Example request
 
-</ParamField>
-
-<ParamField body="status[].tracking_id" param-type="string" required="true">
-
-The tracking ID returned when the async job was submitted.
-
-</ParamField>
-
-## Request and response example
-
-<Request tabs="cURL">
-
-```bash
-curl -X PUT https://protecto-trial.protecto.ai/api/vault/async-status \
-  -H "Authorization: Bearer dpt_example_9xmk7q2r" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "status": [
-      { "tracking_id": "747027ff-5ce7-4780-8cca-000f908edae721052025073644" }
-    ]
-  }'
+```json
+{
+  "status": [
+    {"tracking_id": "f58f73cd-8128-4213-827e-79473a5c85ca13112026065517"}
+  ]
+}
 ```
 
-</Request>
+## Response
 
-<Response tabs="SUCCESS">
+The call returns one entry per tracking ID in `data`.
+
+| Field                | Description                                                                                                                                                                                        |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tracking_id`        | The job's tracking ID.                                                                                                                                                                             |
+| `call_type`          | `mask` for a text job.                                                                                                                                                                             |
+| `status`             | `PENDING`, `IN-PROGRESS`, `SUCCESS`, or `FAILED`.                                                                                                                                                  |
+| `error_msg`          | Why the job failed; `null` otherwise.                                                                                                                                                              |
+| `input_payload`      | The request as it was submitted.                                                                                                                                                                   |
+| `result`             | One result per text item, with the same fields as a `PUT /mask` response: `value`, `token_value`, `individual_tokens`, `excluded_entities`, and `toxicity_analysis`. Empty until the job succeeds. |
+| `submitted_time`     | When the job was submitted, as `YYYY-MM-DD HH:MM:SS`.                                                                                                                                              |
+| `process_start_time` | When the job started, as `YYYY-MM-DD HH:MM:SS`.                                                                                                                                                    |
+| `completed_time`     | When the job finished, as `YYYY-MM-DD HH:MM:SS`.                                                                                                                                                   |
+
+### Example response
+
+This completed job used a policy that excludes URLs. The example shortens `individual_tokens` to one entry.
 
 ```json
 {
   "data": [
     {
-      "tracking_id": "747027ff-5ce7-4780-8cca-000f908edae721052025073644",
+      "tracking_id": "f58f73cd-8128-4213-827e-79473a5c85ca13112026065517",
       "call_type": "mask",
-      "input_payload": { "mask": [ { "token_name": "Person token", "value": "jackson" } ] },
-      "result": [ { "token_name": "Person token", "token_value": "Chidi", "value": "jackson" } ],
+      "input_payload": {
+        "mask": [{"value": "Arjun is my name here from DataLoop. Our official site is www.dataloop.ai and my email is arjun@gmail.com"}],
+        "policy_name": "customer_mask_policy"
+      },
+      "result": [
+        {
+          "value": "Arjun is my name here from DataLoop. Our official site is www.dataloop.ai and my email is arjun@gmail.com",
+          "token_value": "<PER>MaExJ</PER> is my name here from <ORG>R7Lazrxv</ORG>. Our official site is www.dataloop.ai and my email is <EMAIL>7PHWW@dnZ3r</EMAIL>",
+          "individual_tokens": [
+            {"value": "Arjun", "pii_type": "PERSON", "token": "MaExJ", "prefix": "<PER>", "suffix": "</PER>", "start_pos": 0, "end_pos": 5}
+          ],
+          "excluded_entities": [
+            {"value": "www.dataloop.ai", "pii_type": "URL", "start_pos": 58, "end_pos": 73}
+          ]
+        }
+      ],
       "error_msg": null,
-      "submitted_time": "2025-05-21 07:36:44",
-      "process_start_time": "2025-05-21 07:36:47",
-      "completed_time": "2025-05-21 07:36:48",
+      "submitted_time": "2026-11-13 06:55:18",
+      "process_start_time": "2026-11-13 06:55:21",
+      "completed_time": "2026-11-13 06:55:22",
       "status": "SUCCESS"
     }
   ],
   "success": true,
-  "error": { "message": "" }
+  "error": {"message": ""}
 }
 ```
 
-</Response>
+## Errors and access
 
-## Job status values
-
-| Status | Meaning | Action |
-| --- | --- | --- |
-| `PENDING` | The job was accepted but has not started. | Poll again in 30 to 60 seconds. |
-| `IN-PROGRESS` | The job is processing. | Poll again in 30 to 60 seconds. |
-| `SUCCESS` | The job completed successfully. | Read and store `result`. |
-| `FAILED` | The job completed with an error. | Read `error_msg`, fix the input, and submit a new job. |
-| `PURGED` | The job data expired. | Submit the job again if you need the results. |
-
-Stop polling when the status is `SUCCESS`, `FAILED`, or `PURGED`. Store successful results before the job data is purged.
-
-## Response fields
-
-<ResponseField name="tracking_id" field-type="string" required="true">
-
-The job identifier.
-
-</ResponseField>
-
-<ResponseField name="call_type" field-type="string" required="true">
-
-The operation type: `mask` or `unmask`.
-
-</ResponseField>
-
-<ResponseField name="input_payload">
-
-The original input payload.
-
-</ResponseField>
-
-<ResponseField name="status" field-type="string" required="true">
-
-The current job state.
-
-</ResponseField>
-
-<ResponseField name="result" field-type="array" required="false">
-
-The masking or unmasking output when the job succeeds.
-
-</ResponseField>
-
-<ResponseField name="error_msg" field-type="string" required="false">
-
-The error description when the job fails.
-
-</ResponseField>
-
-<ResponseField name="submitted_time" field-type="string" required="true">
-
-The timestamp when the job was submitted.
-
-</ResponseField>
-
-<ResponseField name="process_start_time">
-
-The timestamp when processing started.
-
-</ResponseField>
-
-<ResponseField name="completed_time" field-type="string" required="false">
-
-The timestamp when the job finished. The value is `"None"` while the job is still in progress.
-
-</ResponseField>
+- You can only read your own jobs in your own namespace. An unknown tracking ID, or one belonging to another user, returns `Given tracking_ids not exists or Access denied.`
+- The outer `success` indicates whether the status call worked. Each job's `status` and `error_msg` indicate how the job ended.
+- Results are stored once. Repeated calls for a finished job return the same result.
+- A file job's tracking ID is not found at this endpoint. Use `PUT /mask/file/async-status` instead.
 
