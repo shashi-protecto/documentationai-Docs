@@ -8,7 +8,7 @@ description: >-
 
 Send a `PUT` request to `{baseurl}/api/vault/mask` to mask personal and sensitive data in short texts and return the results in the same response.
 
-For longer texts, use [Mask Text (Async)](/file-masking-apis/mask-text-async) with `PUT {baseurl}/api/vault/mask/async`. For files, use [Mask File](/file-masking-apis/mask-file) with `PUT {baseurl}/api/vault/mask/file/async`.
+&#x20;
 
 <ParamField header="Authorization" param-type="string" required="true" deprecated="false" show-location="true">
   Bearer token used to authenticate the request. The API key needs the mask permission. See [API tokens](/authentication/api-tokens).
@@ -18,33 +18,17 @@ For longer texts, use [Mask Text (Async)](/file-masking-apis/mask-text-async) wi
   Set to `application/json`.
 </ParamField>
 
-## Query parameters
-
-This endpoint accepts the optional query parameters `request_id` and `session_file_upload_flag`, unchanged from earlier versions.
-
 ## Request body
 
 Each request masks one or more text items using one policy. Place `policy_name`, `effort`, and `identify_excluded_entities` at the top level of the request, next to `mask`, not inside its items.
 
-<ParamField body="mask" param-type="array" required="true" deprecated="false" show-location="true">
-  Text items to mask. The array must not be empty. Results keep the same order.
-</ParamField>
-
-<ParamField body="mask[].value" param-type="string" required="true" deprecated="false" show-location="true">
-  Text to mask.
-</ParamField>
-
-<ParamField body="policy_name" param-type="string" required="false" deprecated="false" show-location="true">
-  Name of the policy to apply from your namespace. If omitted, the default namespace policy applies. An unknown name is rejected without falling back to the default.
-</ParamField>
-
-<ParamField body="effort" param-type="string" required="false" deprecated="false" show-location="true" enum="medium,high">
-  How thoroughly to detect sensitive data. Defaults to `medium` and applies to every item.
-</ParamField>
-
-<ParamField body="identify_excluded_entities" param-type="boolean" required="false" deprecated="false" show-location="true">
-  Whether to report entities excluded by the policy in `excluded_entities`. Defaults to `true` and applies to every item.
-</ParamField>
+| Field                        | Type                      | Required | Description                                                                                                                                                         |
+| ---------------------------- | ------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mask`                       | array                     | Yes      | Text items to mask. The array must not be empty. Results keep the same order.                                                                                       |
+| `mask[].value`               | string                    | Yes      | Text to mask.                                                                                                                                                       |
+| `policy_name`                | string                    | No       | Name of the policy to apply from your namespace. If omitted, the default namespace policy applies. An unknown name is rejected without falling back to the default. |
+| `effort`                     | string (`medium`, `high`) | No       | How thoroughly to detect sensitive data. Defaults to `medium` and applies to every item.                                                                            |
+| `identify_excluded_entities` | boolean                   | No       | Whether to report entities excluded by the policy in `excluded_entities`. Defaults to `true` and applies to every item.                                             |
 
 ### Example request
 
@@ -63,77 +47,25 @@ Each request masks one or more text items using one policy. Place `policy_name`,
 
 A successful call returns HTTP 200 with one result per item in `data`, in the same order as the request.
 
-<ResponseField name="data" field-type="array" required="false" deprecated="false">
-  Results for the text items.
-</ResponseField>
-
-<ResponseField name="value" field-type="string" required="false" deprecated="false">
-  The original text.
-</ResponseField>
-
-<ResponseField name="token_value" field-type="string" required="false" deprecated="false">
-  The input text with each masked entity replaced by its token between a prefix and suffix, such as `<PER>MaExJ</PER>`.
-</ResponseField>
-
-<ResponseField name="individual_tokens" field-type="array" required="false" deprecated="false">
-  One entry per masked entity. Positions are zero-based offsets in `value`; `end_pos` is exclusive.
-
-  <Expandable title="Individual token fields" default-open="false">
-    <ResponseField name="value" field-type="string" required="false" deprecated="false">
-      The original entity value.
-    </ResponseField>
-
-    <ResponseField name="pii_type" field-type="string" required="false" deprecated="false">
-      The entity type.
-    </ResponseField>
-
-    <ResponseField name="token" field-type="string" required="false" deprecated="false">
-      The token replacing the entity.
-    </ResponseField>
-
-    <ResponseField name="prefix" field-type="string" required="false" deprecated="false">
-      The prefix before the token.
-    </ResponseField>
-
-    <ResponseField name="suffix" field-type="string" required="false" deprecated="false">
-      The suffix after the token.
-    </ResponseField>
-
-    <ResponseField name="start_pos" field-type="string" required="false" deprecated="false">
-      The start offset in the original text.
-    </ResponseField>
-
-    <ResponseField name="end_pos" field-type="string" required="false" deprecated="false">
-      The exclusive end offset in the original text.
-    </ResponseField>
-  </Expandable>
-</ResponseField>
-
-<ResponseField name="toxicity_analysis" field-type="object" required="false" deprecated="false">
-  Scores from 0 to 1 for `toxicity`, `severe_toxicity`, `obscene`, `threat`, `insult`, and `identity_attack`.
-</ResponseField>
-
-<ResponseField name="excluded_entities" field-type="array" required="false" deprecated="false">
-  Entities found in the text that the policy excludes. These entities are never masked. The field is present only when excluded entities are found and `identify_excluded_entities` is `true`.
-
-  <Expandable title="Excluded entity fields" default-open="false">
-    <ResponseField name="value" field-type="string" required="false" deprecated="false">
-      The excluded entity value.
-    </ResponseField>
-
-    <ResponseField name="pii_type" field-type="string" required="false" deprecated="false">
-      The entity type.
-    </ResponseField>
-
-    <ResponseField name="start_pos" field-type="string" required="false" deprecated="false">
-      The start offset in the original text.
-    </ResponseField>
-
-    <ResponseField name="end_pos" field-type="string" required="false" deprecated="false">
-      The exclusive end offset in the original text.
-    </ResponseField>
-  </Expandable>
-</ResponseField>
+| Field                                  | Type    | Description                                                                                                                                                                                  |
+| -------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`                                 | array   | Results for the text items.                                                                                                                                                                  |
+| `data[].value`                         | string  | The original text.                                                                                                                                                                           |
+| `data[].token_value`                   | string  | The input text with each masked entity replaced by its token between a prefix and suffix, such as `<PER>MaExJ</PER>`.                                                                        |
+| `data[].individual_tokens`             | array   | One entry per masked entity. Positions are zero-based offsets in `value`; `end_pos` is exclusive.                                                                                            |
+| `data[].individual_tokens[].value`     | string  | The original entity value.                                                                                                                                                                   |
+| `data[].individual_tokens[].pii_type`  | string  | The entity type.                                                                                                                                                                             |
+| `data[].individual_tokens[].token`     | string  | The token replacing the entity.                                                                                                                                                              |
+| `data[].individual_tokens[].prefix`    | string  | The prefix before the token.                                                                                                                                                                 |
+| `data[].individual_tokens[].suffix`    | string  | The suffix after the token.                                                                                                                                                                  |
+| `data[].individual_tokens[].start_pos` | integer | The start offset in the original text.                                                                                                                                                       |
+| `data[].individual_tokens[].end_pos`   | integer | The exclusive end offset in the original text.                                                                                                                                               |
+| `data[].toxicity_analysis`             | object  | Scores from 0 to 1 for `toxicity`, `severe_toxicity`, `obscene`, `threat`, `insult`, and `identity_attack`.                                                                                  |
+| `data[].excluded_entities`             | array   | Entities found in the text that the policy excludes. These entities are never masked. The field is present only when excluded entities are found and `identify_excluded_entities` is `true`. |
+| `data[].excluded_entities[].value`     | string  | The excluded entity value.                                                                                                                                                                   |
+| `data[].excluded_entities[].pii_type`  | string  | The entity type.                                                                                                                                                                             |
+| `data[].excluded_entities[].start_pos` | integer | The start offset in the original text.                                                                                                                                                       |
+| `data[].excluded_entities[].end_pos`   | integer | The exclusive end offset in the original text.                                                                                                                                               |
 
 ### Example response
 
