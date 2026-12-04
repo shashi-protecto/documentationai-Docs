@@ -6,7 +6,7 @@ description: >-
 ---
 ## Check text masking jobs
 
-Use one or more tracking IDs to check jobs submitted through [Mask Text (Async)](/file-masking-apis/mask-text-async). Call the endpoint until each job is `SUCCESS` or `FAILED`.
+Use one or more tracking IDs to check jobs submitted through [Mask Text (Async)](/text-file-masking-apis/mask-text-async). Call the endpoint until each job is `SUCCESS` or `FAILED`.
 
 File jobs submitted to `PUT /mask/file/async` use `PUT /mask/file/async-status` instead.
 
@@ -93,4 +93,3 @@ This completed job used a policy that excludes URLs. The example shortens `indiv
 - The outer `success` indicates whether the status call worked. Each job's `status` and `error_msg` indicate how the job ended.
 - Results are stored once. Repeated calls for a finished job return the same result.
 - A file job's tracking ID is not found at this endpoint. Use `PUT /mask/file/async-status` instead.
-

@@ -6,37 +6,23 @@ description: >-
   understand behavior changes before upgrading or adopting new features.
 ---
 <Update label="Dec 2026" description="v9.0.1" tags={["Major Release"]}>
-  ## **Tokenisation Masking API:**
+  ### New Features
 
-  - **File masking:** send PDF, Word, text, and image files and get the text back with personal and financial data masked.
-  - **More control over detection**: choose how thoroughly each request is analysed.
-  - **Choice over excluded entities:** decide whether entities your policy excludes are reported back to you.
-  - **Changes to file requests**: a new required `file_bytes` field and a separate status endpoint for file jobs. Each API is described in full on its own page.
+  - File masking: mask PDF files (text-based, scanned and mixed), Word files (DOCX, DOC), plain text and images (PNG, JPG, JPEG, BMP, TIF, TIFF).
+  - Larger files: mask files up to 2 MiB in a single request, or up to 10 MiB with streaming.
+  - Detection effort: set effort to medium or high on each request.
+  - Excluded entity reporting: the new `identify_excluded_entities` option reports entities the policy excludes, with their value, type and position.
+  - Async file job status: a dedicated endpoint returns the job status by default, and the full result when requested.
 
-  ### What's Improved
+  ### Enhancements
 
-  - **File masking:** mask PDF files (text-based, scanned and mixed pages), Word documents (DOCX and DOC), plain text files and images (PNG, JPG, JPEG, BMP, TIF and TIFF), not just text.
-  - **Larger files**: send files of up to 2 MiB in a single request, or stream files of up to 10 MiB so they are processed as they arrive.
-  - **Streamed results:** receive results of any size as a streamed response.
-  - **Adjustable detection**: set the effort of each request to medium or high, depending on how thorough the analysis needs to be.
-  - **Excluded entity reporting:** entities your policy excludes are never masked, and you now choose whether they are reported back, with their value, type and position in the text.
-  - **Lighter status checks**: file jobs have their own status endpoint that returns just the status by default; fetch the full result once the job is complete.
-  - **Complete uploads**: the new `file_bytes` field confirms the whole file has arrived before processing starts.
-  - **Clearer validation**: invalid requests, such as mixed text and file items or unsupported file types, are rejected immediately with a clear reason.
-  - **Performance improvements:** Test response times and throughput under normal and concurrent workloads.
+  - Delimiters: view and update the delimiters for each entity.
 
-  ## **MetaData API:**
+  ### What Improved
 
-  - **Change tags in one place:** update the tags shown around masked data (for example `<PER>`) once, and every policy uses them.
-  - **Manage separators:** see and change the characters used inside values, such as the dashes in an ID number.
-  - **Group data types:** see and change how detected data, like first and last names, is grouped (for example under "Person").
-  - **Automatic file clean-up:** choose how long data from file masking is kept before it is deleted.
-
-  ### What's Improved
-
-  - **Your custom settings are safe:** tags you set for one policy are not overwritten by changes made for all policies.
-  - **Same value, same masked value:** a value is now masked the same way in all your policies, so it is easier to match.
-  - **Clearer messages:** when something is wrong, the message tells you exactly what to fix.
+  - Faster responses: latency improved significantly.
+  - Higher throughput: up to 89.2% more requests per second.
+  - Better detection in structured text: more accurate PII identification in JSON and tables.
 </Update>
 
 <Update label="Sep 2026" description="v9.0.0" tags={["Enhancement"]}>

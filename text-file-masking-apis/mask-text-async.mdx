@@ -8,9 +8,9 @@ description: >-
 
 Mask long texts or many text items in the background and retrieve the results using a tracking ID.
 
-| Method | Route                        | Headers                                  |
-| ------ | ---------------------------- | ---------------------------------------- |
-| PUT    | `{baseurl}/vault/mask/async` | `Authorization: Bearer YOUR_AUTH_TOKEN`  |
+| Method | Route                        | Headers                                 |
+| ------ | ---------------------------- | --------------------------------------- |
+| PUT    | `{baseurl}/vault/mask/async` | `Authorization: Bearer YOUR_AUTH_TOKEN` |
 
 The API key needs the mask permission.
 
@@ -65,7 +65,7 @@ Once the request is validated and stored, the call returns HTTP 200 with a track
 
 ## Retrieve the result
 
-Pass the `tracking_id` to `PUT /async-status` and poll [Text Job Status](/file-masking-apis/text-job-status) until the job reaches a terminal state. A successful result has the same fields as a `PUT /mask` response.
+Pass the `tracking_id` to `PUT /async-status` and poll [Text Job Status](/text-file-masking-apis/text-job-status) until the job reaches a terminal state. A successful result has the same fields as a `PUT /mask` response.
 
 ## Masking behavior
 
@@ -77,6 +77,6 @@ Entities excluded by the policy are never masked. When `identify_excluded_entiti
 
 Invalid requests are rejected immediately with HTTP 500, `success: false`, and the reason in `error.message`. No tracking ID is created.
 
-The validation rules are the same as for [Mask Text](/file-masking-apis/mask-text). If an item contains `file_content`, send it to [Mask File](/file-masking-apis/mask-file) using `PUT /mask/file/async`.
+The validation rules are the same as for [Mask Text](/text-file-masking-apis/mask-text). If an item contains `file_content`, send it to [Mask File](/text-file-masking-apis/mask-file) using `PUT /mask/file/async`.
 
-After a job is accepted, a later failure, such as a detection error, appears in the [Text Job Status](/file-masking-apis/text-job-status) response as `FAILED` with an `error_msg`.
+After a job is accepted, a later failure, such as a detection error, appears in the [Text Job Status](/text-file-masking-apis/text-job-status) response as `FAILED` with an `error_msg`.

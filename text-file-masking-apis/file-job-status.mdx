@@ -6,7 +6,7 @@ description: >-
 ---
 ## Check a file job
 
-`PUT /mask/file/async-status` returns the status and, when requested, the result of a job submitted through [Mask File](/file-masking-apis/mask-file). By default, it returns only the status, keeping polling fast and light.
+`PUT /mask/file/async-status` returns the status and, when requested, the result of a job submitted through [Mask File](/text-file-masking-apis/mask-file). By default, it returns only the status, keeping polling fast and light.
 
 <Callout kind="info" collapsed="false">
   File masking data is kept for a configurable retention period before it is deleted.
@@ -158,4 +158,3 @@ If a streamed response breaks partway, its body is not valid JSON. Treat the cal
 - The outer `success` indicates whether the status call worked. Each job's `status` and `error_msg` indicate how the job ended.
 - Results are stored once, so repeated calls return the same result.
 - Check text jobs submitted through `PUT /mask/async` with `PUT /async-status`, not the file status endpoint.
-
