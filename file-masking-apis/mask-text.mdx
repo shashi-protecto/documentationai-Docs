@@ -16,9 +16,6 @@ The API key needs the mask permission.
 
 For longer texts, use [Mask Text (Async)](/file-masking-apis/mask-text-async) with `PUT {baseurl}/vault/mask/async`. For files, use [Mask File](/file-masking-apis/mask-file) with `PUT {baseurl}/vault/mask/file/async`.
 
-|   |
-| - |
-
 ## Request body
 
 Each request masks one or more text items using one policy. Place `policy_name`, `effort`, and `identify_excluded_entities` at the top level of the request, next to `mask`, not inside its items.
