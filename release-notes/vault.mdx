@@ -6,33 +6,36 @@ description: >-
   understand behavior changes before upgrading or adopting new features.
 ---
 <Update label="Dec 2026" description="v9.0.1" tags={["Major Release"]}>
+  ### Performance Optimizations
+
+  - Higher Throughput: Improved by 50.1%–89.2% across 10 to 300 concurrent users.
+  - Reduced Latency: Reduced average latency by up to 39.2% and P95 latency by up to 50.2%.
+  - Improved Reliability: Achieved 100% request success with no timeouts during load testing with up to 300 concurrent users.
+
+  ### PII Identification Improvements
+
+  - Improved PII Detection Accuracy: Achieved an F1 score of 97.82%, up from 96.5% in v9.0.0, validated across 600 test prompts covering 53 PII types and six languages
+
   ### New Features
 
-  - File masking: mask PDF files (text-based, scanned and mixed), Word files (DOCX, DOC), plain text and images (PNG, JPG, JPEG, BMP, TIF, TIFF).
-  - Larger file&#x73;**:** mask larger files in a single request, and even bigger files with streaming.
-  - Detection effort: set effort to medium or high on each request.
-  - Excluded entity reporting: the new `identify_excluded_entities` option reports entities the policy excludes, with their value, type and position.
-  - Async file job status: a dedicated endpoint returns the job status by default, and the full result when requested.
+  - File Masking: Support for masking text-based, scanned and mixed-content PDFs, Word documents (DOCX, DOC), plain text files and images (PNG, JPG, JPEG, BMP, TIF, TIFF), with streaming support.
+  - Configurable Detection Effort: Ability to configure detection effort (medium or high) at the request level.
+  - Excluded Entity Reporting: Support for reporting entities excluded by the policy, including their values, types and positions, using the `identify_excluded_entities` option.
+  - Asynchronous File Processing: Dedicated endpoint to retrieve file processing job status and optionally the complete processing result.
 
   ### Enhancements
 
-  - Delimiters: view and update the delimiters for each entity.
-  - Entity tags: set the tags that wrap an entity's tokens in masked text, for every policy in the namespace.
-  - Auto-detect settings: tags set for one policy now stay with that policy, and errors are clearer.
+  - Entity Delimiter Management: Ability to view and update entity-specific delimiters.
+  - Entity Tag Configuration: Ability to configure entity-specific tags for masked tokens across all policies within a namespace.
+  - Auto-Detection Configuration: Improved policy-specific prefix and suffix tag management, along with clearer error messages.
 
-  ### What Improved
+  ### Key Improvements
 
-  - Faster responses: latency improved significantly.
-  - Higher throughput
-  - Better detection in structured text: more accurate PII identification in JSON and tables.
-
-  ### Performance Optimizations
-
-  Result: throughput up 50.1%–89.2% and latency down 17.6%–50.2% from 10 to 300 concurrent users, with 100% request success and no timeouts up to 300 users.
-
-  ### Bug Fixes
-
-  - JSON and table inputs: PII in JSON and in tables within text is now identified more accurately. Each value is read together with its neighbouring fields, and these inputs are also processed faster.
+  - Up to 89.2% higher throughput.
+  - Up to 39.2% reduction in average latency.
+  - Up to 50.2% reduction in P95 latency.
+  - 100% request success with no timeouts during load testing with up to 300 concurrent users.
+  - Improved PII detection accuracy, achieving an F1 score of 97.82% across 600 test prompts, 53 PII types and six languages.
 </Update>
 
 <Update label="Sep 2026" description="v9.0.0" tags={["Enhancement"]}>
