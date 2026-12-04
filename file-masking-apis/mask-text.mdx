@@ -14,7 +14,7 @@ Send a request to the following endpoint to mask personal and sensitive data in 
 
 The API key needs the mask permission.
 
-For longer texts, use [Mask Text (Async)](/file-masking-apis/mask-text-async) with `PUT {baseurl}/vault/mask/async`. For files, use `PUT {baseurl}/vault/mask/file/async`.
+For longer texts, use [Mask Text (Async)](/file-masking-apis/mask-text-async) with `PUT {baseurl}/vault/mask/async`.
 
 ## Request body
 
@@ -110,7 +110,7 @@ Invalid requests are rejected immediately with HTTP 500. The `error.message` fie
 A request is rejected when:
 
 - `mask` is empty, or an item has no `value`.
-- An item contains `file_content`. Send files to `PUT {baseurl}/vault/mask/file/async`.
+- An item contains `file_content`.
 - `effort` is not `medium` or `high`.
 - `identify_excluded_entities` is not `true` or `false`.
 - `policy_name` does not exist in your namespace, or no policy name is given and the namespace has no default policy.
