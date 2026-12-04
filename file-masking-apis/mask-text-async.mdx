@@ -1,0 +1,48 @@
+---
+title: Mask Text (Async)
+description: Submit a text masking request for background processing, then use its tracking ID to check the job status and retrieve the result.
+---
+
+## Endpoint
+
+`PUT {baseurl}/mask/async`
+
+The endpoint accepts the same payload structure as the synchronous [Mask API](/masking-apis/overview), but returns a tracking ID instead of the masked result.
+
+## Request body
+
+<ParamField body="mask" param-type="array" required="true">
+
+List of values to mask. The request supports token-based, format-based, and auto-detect masking.
+
+</ParamField>
+
+## Submission response
+
+<ResponseField name="data" field-type="array">
+
+Contains the submitted job's tracking ID and status.
+
+</ResponseField>
+
+<ResponseField name="data[].tracking_id" field-type="string">
+
+Tracking ID for the submitted job.
+
+</ResponseField>
+
+<ResponseField name="data[].status" field-type="string">
+
+The job status. A submission response can return `PENDING`.
+
+</ResponseField>
+
+## Retrieve the result
+
+Use the `tracking_id` to poll the [Async Status](/async-apis/async-status) endpoint until the job reaches a terminal state. The submission response does not include the masked result.
+
+<Callout kind="alert">
+
+Payload validation errors may appear as a `FAILED` status in the status response rather than at submission time.
+
+</Callout>

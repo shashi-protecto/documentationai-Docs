@@ -1,0 +1,53 @@
+---
+title: Mask Text
+description: >-
+  Detect and mask sensitive entities in free-form text synchronously using
+  policy-driven tokenization and adjustable detection effort.
+---
+## Endpoint
+
+Send a `PUT` request to `/api/vault/mask` to detect and mask sensitive entities in free-form text.
+
+<ParamField header="Authorization" param-type="string" required="true" deprecated="false" show-location="true">
+  Bearer token used to authenticate the request. See [API tokens](/authentication/api-tokens).
+</ParamField>
+
+## Request body
+
+<ParamField body="mask" param-type="array" required="true" deprecated="false" show-location="true">
+  List of free-form text inputs to analyze and mask.
+</ParamField>
+
+<ParamField body="mask[].value" param-type="string" required="true" deprecated="false" show-location="true">
+  Free-form text containing potentially sensitive data.
+</ParamField>
+
+<ParamField body="policy_name" param-type="string" required="false" deprecated="false" show-location="true">
+  Name of the policy to apply. If omitted, the default namespace policy applies.
+</ParamField>
+
+## Response
+
+<ResponseField name="token_value" field-type="string" required="false" deprecated="false">
+  The input text with detected entities replaced by tokens wrapped in entity tags.
+</ResponseField>
+
+<ResponseField name="individual_tokens" field-type="array" required="false" deprecated="false">
+  Details of the entities detected and masked.
+</ResponseField>
+
+<ResponseField name="toxicity_analysis" field-type="object" required="false" deprecated="false">
+  Toxicity scores for the input text, returned when enabled by policy.
+</ResponseField>
+
+<ResponseField name="excluded_entities" field-type="array" required="false" deprecated="false">
+  Reported entities that the policy excludes from masking. Excluded entities remain unmasked and may be reported with their value, type, and position in the text.
+</ResponseField>
+
+See [Identify and Mask](/masking-apis/identify-and-mask) for request and response examples.
+
+## Masking behavior
+
+The active policy controls entity detection, tokenization, and entity tags. The tokenized output depends on that policy.
+
+Detection effort can be set to medium or high. You can also choose whether entities excluded by the policy are reported in the response.

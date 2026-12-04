@@ -254,6 +254,33 @@
             ]
           },
           {
+            "group": "File Masking APIs",
+            "icon": "file-text",
+            "expandable": false,
+            "pages": [
+              {
+                "title": "Mask Text",
+                "path": "file-masking-apis/mask-text"
+              },
+              {
+                "title": "Mask Text (Async)",
+                "path": "file-masking-apis/mask-text-async"
+              },
+              {
+                "title": "Text Job Status",
+                "path": "file-masking-apis/text-job-status"
+              },
+              {
+                "title": "Mask File",
+                "path": "file-masking-apis/mask-file"
+              },
+              {
+                "title": "File Job Status",
+                "path": "file-masking-apis/file-job-status"
+              }
+            ]
+          },
+          {
             "group": "Unmasking APIs",
             "icon": "eye",
             "expandable": false,

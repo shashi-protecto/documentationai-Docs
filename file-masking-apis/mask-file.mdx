@@ -1,0 +1,45 @@
+---
+title: Mask File
+description: "Mask personal and financial data in extracted file text, with support for streamed uploads, adjustable detection, and excluded entity reporting."
+---
+
+## File masking
+
+Mask File extracts text from a file and returns it with personal and financial data masked.
+
+Supported file types are:
+
+- **PDF:** text-based, scanned, and mixed-page files
+- **Word:** DOCX and DOC
+- **Plain text**
+- **Images:** PNG, JPG, JPEG, BMP, TIF, and TIFF
+
+## File size and streaming
+
+Send files of up to 2 MiB in a single request, or stream files of up to 10 MiB for processing as they arrive. Results of any size can be returned as a streamed response.
+
+## Request field
+
+<ParamField body="file_bytes" required="true">
+
+Confirms that the whole file has arrived before processing starts.
+
+</ParamField>
+
+## Detection and excluded entities
+
+Set detection effort to medium or high according to how thoroughly the file needs to be analysed.
+
+Entities excluded by your policy are never masked. You can choose whether the result reports excluded entities with their value, type, and position in the text.
+
+## Validation
+
+<Callout kind="alert">
+
+Requests that mix text and file items or contain unsupported file types are rejected immediately with a reason.
+
+</Callout>
+
+## File job status
+
+Use the separate file job status endpoint to check a file job. It returns only the status by default; fetch the full result once the job is complete.

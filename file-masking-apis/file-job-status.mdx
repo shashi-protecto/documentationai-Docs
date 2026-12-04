@@ -1,0 +1,16 @@
+---
+title: "File Job Status"
+description: "Check the status of a file masking job, retrieve its full result after completion, and understand file masking data retention."
+---
+
+## Check a file job
+
+Check the status of a job submitted through [Mask File](/file-masking-apis/mask-file). File jobs use a separate status endpoint from text jobs.
+
+The file status endpoint returns only the status by default. Once the job is complete, fetch the full result.
+
+<Callout kind="info">
+
+File masking data is kept for a configurable retention period before it is deleted.
+
+</Callout>

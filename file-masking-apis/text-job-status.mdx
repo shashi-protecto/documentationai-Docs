@@ -1,0 +1,143 @@
+---
+title: "Text Job Status"
+description: "Check the status of submitted text masking jobs using their tracking IDs and retrieve results when the jobs complete."
+---
+
+## Check text masking jobs
+
+Use tracking IDs to check the status of one or more jobs submitted through [Mask Text (Async)](/file-masking-apis/mask-text-async). Retrieve the results when the jobs complete.
+
+## Endpoint
+
+| Method | URL |
+| --- | --- |
+| PUT | `{baseurl}/async-status` |
+
+## Request body
+
+<ParamField body="status" param-type="array" required="true">
+
+List of tracking IDs to check.
+
+</ParamField>
+
+<ParamField body="status[].tracking_id" param-type="string" required="true">
+
+The tracking ID returned when the async job was submitted.
+
+</ParamField>
+
+## Request and response example
+
+<Request tabs="cURL">
+
+```bash
+curl -X PUT https://protecto-trial.protecto.ai/api/vault/async-status \
+  -H "Authorization: Bearer dpt_example_9xmk7q2r" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": [
+      { "tracking_id": "747027ff-5ce7-4780-8cca-000f908edae721052025073644" }
+    ]
+  }'
+```
+
+</Request>
+
+<Response tabs="SUCCESS">
+
+```json
+{
+  "data": [
+    {
+      "tracking_id": "747027ff-5ce7-4780-8cca-000f908edae721052025073644",
+      "call_type": "mask",
+      "input_payload": { "mask": [ { "token_name": "Person token", "value": "jackson" } ] },
+      "result": [ { "token_name": "Person token", "token_value": "Chidi", "value": "jackson" } ],
+      "error_msg": null,
+      "submitted_time": "2025-05-21 07:36:44",
+      "process_start_time": "2025-05-21 07:36:47",
+      "completed_time": "2025-05-21 07:36:48",
+      "status": "SUCCESS"
+    }
+  ],
+  "success": true,
+  "error": { "message": "" }
+}
+```
+
+</Response>
+
+## Job status values
+
+| Status | Meaning | Action |
+| --- | --- | --- |
+| `PENDING` | The job was accepted but has not started. | Poll again in 30 to 60 seconds. |
+| `IN-PROGRESS` | The job is processing. | Poll again in 30 to 60 seconds. |
+| `SUCCESS` | The job completed successfully. | Read and store `result`. |
+| `FAILED` | The job completed with an error. | Read `error_msg`, fix the input, and submit a new job. |
+| `PURGED` | The job data expired. | Submit the job again if you need the results. |
+
+Stop polling when the status is `SUCCESS`, `FAILED`, or `PURGED`. Store successful results before the job data is purged.
+
+## Response fields
+
+<ResponseField name="tracking_id" field-type="string" required="true">
+
+The job identifier.
+
+</ResponseField>
+
+<ResponseField name="call_type" field-type="string" required="true">
+
+The operation type: `mask` or `unmask`.
+
+</ResponseField>
+
+<ResponseField name="input_payload">
+
+The original input payload.
+
+</ResponseField>
+
+<ResponseField name="status" field-type="string" required="true">
+
+The current job state.
+
+</ResponseField>
+
+<ResponseField name="result" field-type="array" required="false">
+
+The masking or unmasking output when the job succeeds.
+
+</ResponseField>
+
+<ResponseField name="error_msg" field-type="string" required="false">
+
+The error description when the job fails.
+
+</ResponseField>
+
+<ResponseField name="submitted_time" field-type="string" required="true">
+
+The timestamp when the job was submitted.
+
+</ResponseField>
+
+<ResponseField name="process_start_time">
+
+The timestamp when processing started.
+
+</ResponseField>
+
+<ResponseField name="completed_time" field-type="string" required="false">
+
+The timestamp when the job finished. The value is `"None"` while the job is still in progress.
+
+</ResponseField>
+
+<Card title="Track async mask and unmask jobs" href="/async-apis/async-status" icon="book-open">
+
+See the Async Status API for tracking async mask and unmask jobs.
+
+</Card>
