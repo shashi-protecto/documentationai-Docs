@@ -8,7 +8,7 @@ description: >-
 
 Use one or more tracking IDs to check jobs submitted through [Mask Text (Async)](/file-masking-apis/mask-text-async). Call the endpoint until each job is `SUCCESS` or `FAILED`.
 
-File jobs submitted to `PUT /mask/file/async` with [Mask File](/file-masking-apis/mask-file) use `PUT /mask/file/async-status` instead — see [File Job Status](/file-masking-apis/file-job-status).
+File jobs submitted to `PUT /mask/file/async` use `PUT /mask/file/async-status` instead.
 
 ## Endpoint
 
@@ -92,5 +92,5 @@ This completed job used a policy that excludes URLs. The example shortens `indiv
 - You can only read your own jobs in your own namespace. An unknown tracking ID, or one belonging to another user, returns `Given tracking_ids not exists or Access denied.`
 - The outer `success` indicates whether the status call worked. Each job's `status` and `error_msg` indicate how the job ended.
 - Results are stored once. Repeated calls for a finished job return the same result.
-- A file job's tracking ID is not found at this endpoint. Use `PUT /mask/file/async-status` instead, documented in [File Job Status](/file-masking-apis/file-job-status).
+- A file job's tracking ID is not found at this endpoint. Use `PUT /mask/file/async-status` instead.
 
