@@ -25,6 +25,14 @@ description: >-
   - Faster responses: latency improved significantly.
   - Higher throughput
   - Better detection in structured text: more accurate PII identification in JSON and tables.
+
+  ### Performance Optimizations
+
+  Result: throughput up 50.1%–89.2% and latency down 17.6%–50.2% from 10 to 300 concurrent users, with 100% request success and no timeouts up to 300 users.
+
+  ### Bug Fixes
+
+  - JSON and table inputs: PII in JSON and in tables within text is now identified more accurately. Each value is read together with its neighbouring fields, and these inputs are also processed faster.
 </Update>
 
 <Update label="Sep 2026" description="v9.0.0" tags={["Enhancement"]}>
