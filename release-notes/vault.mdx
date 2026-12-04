@@ -5,7 +5,7 @@ description: >-
   policies, async workflows, and admin improvements. Use these notes to
   understand behavior changes before upgrading or adopting new features.
 ---
-<Update label="Dec 2026" description="v10.0.0" tags={["Major Release"]}>
+<Update label="Dec 2026" description="v9.0.1" tags={["Major Release"]}>
   ## **Tokenisation Masking API:**
 
   - **File masking:** send PDF, Word, text, and image files and get the text back with personal and financial data masked.
@@ -23,6 +23,7 @@ description: >-
   - **Lighter status checks**: file jobs have their own status endpoint that returns just the status by default; fetch the full result once the job is complete.
   - **Complete uploads**: the new `file_bytes` field confirms the whole file has arrived before processing starts.
   - **Clearer validation**: invalid requests, such as mixed text and file items or unsupported file types, are rejected immediately with a clear reason.
+  - **Performance improvements:** Test response times and throughput under normal and concurrent workloads.
 
   ## **MetaData API:**
 
