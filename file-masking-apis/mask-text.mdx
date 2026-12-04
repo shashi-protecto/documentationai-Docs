@@ -6,48 +6,184 @@ description: >-
 ---
 ## Endpoint
 
-Send a `PUT` request to `/api/vault/mask` to detect and mask sensitive entities in free-form text.
+Send a `PUT` request to `{baseurl}/api/vault/mask` to mask personal and sensitive data in short texts and return the results in the same response.
+
+For longer texts, use [Mask Text (Async)](/file-masking-apis/mask-text-async) with `PUT {baseurl}/api/vault/mask/async`. For files, use [Mask File](/file-masking-apis/mask-file) with `PUT {baseurl}/api/vault/mask/file/async`.
 
 <ParamField header="Authorization" param-type="string" required="true" deprecated="false" show-location="true">
-  Bearer token used to authenticate the request. See [API tokens](/authentication/api-tokens).
+  Bearer token used to authenticate the request. The API key needs the mask permission. See [API tokens](/authentication/api-tokens).
 </ParamField>
+
+<ParamField header="Content-Type" param-type="string" required="true" deprecated="false" show-location="true">
+  Set to `application/json`.
+</ParamField>
+
+## Query parameters
+
+This endpoint accepts the optional query parameters `request_id` and `session_file_upload_flag`, unchanged from earlier versions.
 
 ## Request body
 
+Each request masks one or more text items using one policy. Place `policy_name`, `effort`, and `identify_excluded_entities` at the top level of the request, next to `mask`, not inside its items.
+
 <ParamField body="mask" param-type="array" required="true" deprecated="false" show-location="true">
-  List of free-form text inputs to analyze and mask.
+  Text items to mask. The array must not be empty. Results keep the same order.
 </ParamField>
 
 <ParamField body="mask[].value" param-type="string" required="true" deprecated="false" show-location="true">
-  Free-form text containing potentially sensitive data.
+  Text to mask.
 </ParamField>
 
 <ParamField body="policy_name" param-type="string" required="false" deprecated="false" show-location="true">
-  Name of the policy to apply. If omitted, the default namespace policy applies.
+  Name of the policy to apply from your namespace. If omitted, the default namespace policy applies. An unknown name is rejected without falling back to the default.
 </ParamField>
+
+<ParamField body="effort" param-type="string" required="false" deprecated="false" show-location="true" enum="medium,high">
+  How thoroughly to detect sensitive data. Defaults to `medium` and applies to every item.
+</ParamField>
+
+<ParamField body="identify_excluded_entities" param-type="boolean" required="false" deprecated="false" show-location="true">
+  Whether to report entities excluded by the policy in `excluded_entities`. Defaults to `true` and applies to every item.
+</ParamField>
+
+### Example request
+
+```json
+{
+  "mask": [
+    {"value": "Arjun is my name here from DataLoop. Our official site is www.dataloop.ai and my email is arjun@gmail.com"}
+  ],
+  "policy_name": "customer_mask_policy",
+  "effort": "medium",
+  "identify_excluded_entities": true
+}
+```
 
 ## Response
 
+A successful call returns HTTP 200 with one result per item in `data`, in the same order as the request.
+
+<ResponseField name="data" field-type="array" required="false" deprecated="false">
+  Results for the text items.
+</ResponseField>
+
+<ResponseField name="value" field-type="string" required="false" deprecated="false">
+  The original text.
+</ResponseField>
+
 <ResponseField name="token_value" field-type="string" required="false" deprecated="false">
-  The input text with detected entities replaced by tokens wrapped in entity tags.
+  The input text with each masked entity replaced by its token between a prefix and suffix, such as `<PER>MaExJ</PER>`.
 </ResponseField>
 
 <ResponseField name="individual_tokens" field-type="array" required="false" deprecated="false">
-  Details of the entities detected and masked.
+  One entry per masked entity. Positions are zero-based offsets in `value`; `end_pos` is exclusive.
+
+  <Expandable title="Individual token fields" default-open="false">
+    <ResponseField name="value" field-type="string" required="false" deprecated="false">
+      The original entity value.
+    </ResponseField>
+
+    <ResponseField name="pii_type" field-type="string" required="false" deprecated="false">
+      The entity type.
+    </ResponseField>
+
+    <ResponseField name="token" field-type="string" required="false" deprecated="false">
+      The token replacing the entity.
+    </ResponseField>
+
+    <ResponseField name="prefix" field-type="string" required="false" deprecated="false">
+      The prefix before the token.
+    </ResponseField>
+
+    <ResponseField name="suffix" field-type="string" required="false" deprecated="false">
+      The suffix after the token.
+    </ResponseField>
+
+    <ResponseField name="start_pos" field-type="string" required="false" deprecated="false">
+      The start offset in the original text.
+    </ResponseField>
+
+    <ResponseField name="end_pos" field-type="string" required="false" deprecated="false">
+      The exclusive end offset in the original text.
+    </ResponseField>
+  </Expandable>
 </ResponseField>
 
 <ResponseField name="toxicity_analysis" field-type="object" required="false" deprecated="false">
-  Toxicity scores for the input text, returned when enabled by policy.
+  Scores from 0 to 1 for `toxicity`, `severe_toxicity`, `obscene`, `threat`, `insult`, and `identity_attack`.
 </ResponseField>
 
 <ResponseField name="excluded_entities" field-type="array" required="false" deprecated="false">
-  Reported entities that the policy excludes from masking. Excluded entities remain unmasked and may be reported with their value, type, and position in the text.
+  Entities found in the text that the policy excludes. These entities are never masked. The field is present only when excluded entities are found and `identify_excluded_entities` is `true`.
+
+  <Expandable title="Excluded entity fields" default-open="false">
+    <ResponseField name="value" field-type="string" required="false" deprecated="false">
+      The excluded entity value.
+    </ResponseField>
+
+    <ResponseField name="pii_type" field-type="string" required="false" deprecated="false">
+      The entity type.
+    </ResponseField>
+
+    <ResponseField name="start_pos" field-type="string" required="false" deprecated="false">
+      The start offset in the original text.
+    </ResponseField>
+
+    <ResponseField name="end_pos" field-type="string" required="false" deprecated="false">
+      The exclusive end offset in the original text.
+    </ResponseField>
+  </Expandable>
 </ResponseField>
 
-See [Identify and Mask](/masking-apis/identify-and-mask) for request and response examples.
+### Example response
+
+In this example, the policy excludes URLs, so `www.dataloop.ai` remains unmasked and appears in `excluded_entities`.
+
+```json
+{
+  "data": [
+    {
+      "value": "Arjun is my name here from DataLoop. Our official site is www.dataloop.ai and my email is arjun@gmail.com",
+      "token_value": "<PER>MaExJ</PER> is my name here from <ORG>R7Lazrxv</ORG>. Our official site is www.dataloop.ai and my email is <EMAIL>7PHWW@dnZ3r</EMAIL>",
+      "toxicity_analysis": {"toxicity": 0.0008, "severe_toxicity": 0.0001, "obscene": 0.0002, "threat": 0.0001, "insult": 0.0002, "identity_attack": 0.0001},
+      "individual_tokens": [
+        {"value": "Arjun", "pii_type": "PERSON", "token": "MaExJ", "prefix": "<PER>", "suffix": "</PER>", "start_pos": 0, "end_pos": 5},
+        {"value": "DataLoop", "pii_type": "ORG", "token": "R7Lazrxv", "prefix": "<ORG>", "suffix": "</ORG>", "start_pos": 27, "end_pos": 35},
+        {"value": "arjun@gmail.com", "pii_type": "EMAIL_ADDRESS", "token": "7PHWW@dnZ3r", "prefix": "<EMAIL>", "suffix": "</EMAIL>", "start_pos": 90, "end_pos": 105}
+      ],
+      "excluded_entities": [
+        {"value": "www.dataloop.ai", "pii_type": "URL", "start_pos": 58, "end_pos": 73}
+      ]
+    }
+  ],
+  "success": true,
+  "error": {"message": ""}
+}
+```
+
+With `identify_excluded_entities` set to `false`, the response is the same except that `excluded_entities` is omitted. The URL remains unmasked.
 
 ## Masking behavior
 
 The active policy controls entity detection, tokenization, and entity tags. The tokenized output depends on that policy.
 
-Detection effort can be set to medium or high. You can also choose whether entities excluded by the policy are reported in the response.
+Entities excluded by the policy are never masked, regardless of whether they are reported in the response.
+
+## Errors
+
+Invalid requests are rejected immediately with HTTP 500. The `error.message` field gives the reason.
+
+```json
+{"data": {}, "success": false, "error": {"message": "<reason>"}}
+```
+
+A request is rejected when:
+
+- `mask` is empty, or an item has no `value`.
+- An item contains `file_content`. Send files to `PUT {baseurl}/api/vault/mask/file/async`.
+- `effort` is not `medium` or `high`.
+- `identify_excluded_entities` is not `true` or `false`.
+- `policy_name` does not exist in your namespace, or no policy name is given and the namespace has no default policy.
+- The API key is invalid or lacks the mask permission.
+
+If sensitive-data detection fails, the call also returns an error and nothing is masked.

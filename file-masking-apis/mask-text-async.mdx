@@ -5,7 +5,7 @@ description: Submit a text masking request for background processing, then use i
 
 ## Endpoint
 
-`PUT {baseurl}/mask/async`
+`PUT {baseurl}/api/vault/mask/async`
 
 The endpoint accepts the same payload structure as the synchronous [Mask API](/masking-apis/overview), but returns a tracking ID instead of the masked result.
 
@@ -39,7 +39,7 @@ The job status. A submission response can return `PENDING`.
 
 ## Retrieve the result
 
-Use the `tracking_id` to poll the [Async Status](/async-apis/async-status) endpoint until the job reaches a terminal state. The submission response does not include the masked result.
+Use the `tracking_id` to poll the [Text Job Status](/file-masking-apis/text-job-status) endpoint until the job reaches a terminal state. The submission response does not include the masked result.
 
 <Callout kind="alert">
 
