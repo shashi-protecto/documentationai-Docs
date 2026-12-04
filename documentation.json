@@ -702,6 +702,25 @@
                 "icon": "activity"
               }
             ]
+          },
+          {
+            "group": "Meta Data",
+            "icon": "table",
+            "expandable": false,
+            "pages": [
+              {
+                "title": "Update Entity Tags",
+                "path": "meta-data/update-entity-tags"
+              },
+              {
+                "title": "Get Delimiters",
+                "path": "meta-data/delimiters"
+              },
+              {
+                "title": "Update Delimiters",
+                "path": "meta-data/update-delimiters"
+              }
+            ]
           }
         ]
       },
