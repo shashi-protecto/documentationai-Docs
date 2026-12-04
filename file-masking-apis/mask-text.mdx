@@ -8,17 +8,16 @@ description: >-
 
 Send a request to the following endpoint to mask personal and sensitive data in short texts and return the results in the same response:
 
-| Method | Route                  | Headers                                  |
-| ------ | ---------------------- | ---------------------------------------- |
-| PUT    | `{baseurl}/vault/mask` | `Authorization: Bearer YOUR_AUTH_TOKEN`  |
+| Method | Route                  | Headers                                 |
+| ------ | ---------------------- | --------------------------------------- |
+| PUT    | `{baseurl}/vault/mask` | `Authorization: Bearer YOUR_AUTH_TOKEN` |
 
 The API key needs the mask permission.
 
 For longer texts, use [Mask Text (Async)](/file-masking-apis/mask-text-async) with `PUT {baseurl}/vault/mask/async`. For files, use [Mask File](/file-masking-apis/mask-file) with `PUT {baseurl}/vault/mask/file/async`.
 
-## Query parameters
-
-This endpoint accepts the optional query parameters `request_id` and `session_file_upload_flag`, unchanged from earlier versions.
+|   |
+| - |
 
 ## Request body
 
