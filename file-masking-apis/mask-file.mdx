@@ -1,45 +1,124 @@
 ---
 title: Mask File
-description: "Mask personal and financial data in extracted file text, with support for streamed uploads, adjustable detection, and excluded entity reporting."
+description: >-
+  Mask personal and financial data in extracted file text, with support for
+  streamed uploads, adjustable detection, and excluded entity reporting.
 ---
-
 ## File masking
 
-Mask File extracts text from a file and returns it with personal and financial data masked.
+`PUT /mask/file/async` masks the text of a file in the background. Send one base64-encoded file per request. The API returns a tracking ID once the whole file has been validated and stored, then extracts its text, detects sensitive data, and masks it.
 
-Supported file types are:
+The result is the masked text of the file, not a rebuilt file.
 
-- **PDF:** text-based, scanned, and mixed-page files
-- **Word:** DOCX and DOC
-- **Plain text**
-- **Images:** PNG, JPG, JPEG, BMP, TIF, and TIFF
+## Supported file types
 
-## File size and streaming
+| Group         | Types                                      |
+| ------------- | ------------------------------------------ |
+| PDF           | PDF (text-based, scanned, and mixed pages) |
+| Word and text | DOCX, DOC, TXT                             |
+| Images        | PNG, JPG, JPEG, BMP, TIF, TIFF             |
 
-Send files of up to 2 MiB in a single request, or stream files of up to 10 MiB for processing as they arrive. Results of any size can be returned as a streamed response.
+## Endpoint
 
-## Request field
+Send a request to either route to mask a file:
 
-<ParamField body="file_bytes" required="true">
+| Method | Route                                          | Headers                                                                        |
+| ------ | ---------------------------------------------- | ------------------------------------------------------------------------------ |
+| PUT    | `{baseurl}/vault/mask/file/async?stream=false` | `Authorization: Bearer <vault-user-api-key>`, `Content-Type: application/json` |
+| PUT    | `{baseurl}/vault/mask/file/async?stream=true`  | `Authorization: Bearer <vault-user-api-key>`, `Content-Type: application/json` |
 
-Confirms that the whole file has arrived before processing starts.
+The API key needs the mask permission.
 
-</ParamField>
+## Query parameters
 
-## Detection and excluded entities
+The optional `stream` parameter defaults to `false`. Only this parameter differs between the two modes; the body, response, and errors are the same.
 
-Set detection effort to medium or high according to how thoroughly the file needs to be analysed.
+| `stream` | Use for                                                                                   | Default limit    |
+| -------- | ----------------------------------------------------------------------------------------- | ---------------- |
+| `false`  | Files up to the limit; the body is read whole, then validated.                            | 2 MiB of base64  |
+| `true`   | Larger files, or when the size is unknown; the file is processed in chunks as it arrives. | 10 MiB of base64 |
 
-Entities excluded by your policy are never masked. You can choose whether the result reports excluded entities with their value, type, and position in the text.
+The limits are defaults and may change.
 
-## Validation
+## Request body
 
-<Callout kind="alert">
+Each request contains exactly one file item.
 
-Requests that mix text and file items or contain unsupported file types are rejected immediately with a reason.
+| Field                        | Type    | Required | Description                                                                                                                                                  |
+| ---------------------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `mask`                       | array   | Yes      | Exactly one file item.                                                                                                                                       |
+| `mask[].file_content`        | string  | Yes      | The file, base64-encoded.                                                                                                                                    |
+| `mask[].file_type`           | string  | Yes      | The file extension without the dot, in any case, such as `PDF` or `docx`. Must be a supported type.                                                          |
+| `mask[].file_bytes`          | integer | Yes      | The length of the `file_content` string in characters, not the size of the original file. Every character counts, including `=` padding and any line breaks. |
+| `mask[].file_name`           | string  | No       | The file's name, returned with the result.                                                                                                                   |
+| `policy_name`                | string  | No       | The policy to apply. If omitted, your namespace's default policy is used. An unknown name is rejected.                                                       |
+| `effort`                     | string  | No       | `medium` (default) or `high`.                                                                                                                                |
+| `identify_excluded_entities` | boolean | No       | `true` (default) or `false`. When `true`, entities your policy excludes are reported in `excluded_entities`.                                                 |
 
-</Callout>
+### Work out file\_bytes
 
-## File job status
+The text `Hello` encodes to the base64 string `SGVsbG8=`, which is 8 characters, so the item sends `"file_bytes": 8`. In code, use the length of the base64 string, such as `len(file_content)` in Python.
 
-Use the separate file job status endpoint to check a file job. It returns only the status by default; fetch the full result once the job is complete.
+### Example request
+
+```json
+{
+  "mask": [
+    {
+      "file_content": "JVBERi0xLjMKJZOMi54gUmVwb3J0TGFi...",
+      "file_type": "PDF",
+      "file_name": "abc.pdf",
+      "file_bytes": 1928
+    }
+  ],
+  "policy_name": "customer_mask_policy",
+  "effort": "high"
+}
+```
+
+## Response
+
+When the file has been validated and stored, the call returns HTTP 200 with a tracking ID and the status `PENDING`.
+
+| Field                | Description                          |
+| -------------------- | ------------------------------------ |
+| `data`               | The tracking ID and status.          |
+| `data[].tracking_id` | The file job's tracking ID.          |
+| `data[].status`      | The job status, initially `PENDING`. |
+| `success`            | Whether the request succeeded.       |
+| `error.message`      | The error message.                   |
+
+### Example response
+
+```json
+{
+  "data": [{"tracking_id": "dbb13c32-7d26-4dc3-a182-e8582739188803122026051650", "status": "PENDING"}],
+  "success": true,
+  "error": {"message": ""}
+}
+```
+
+Poll `PUT /mask/file/async-status` with the `tracking_id` until the status is `SUCCESS` or `FAILED`, then fetch the result with `include_result=true`.
+
+## Masking behavior
+
+The API extracts text from the file first. Scanned PDFs and images are read with text recognition. The active policy controls which entities are detected, how they are tokenized, and which tags wrap them.
+
+Entities excluded by the policy are never masked. With `identify_excluded_entities` set to `true`, they are reported in `excluded_entities`.
+
+## Errors
+
+Invalid requests are rejected immediately with HTTP 500, `success: false`, and the reason in `error.message`. No tracking ID is created. With `stream=true`, file checks happen once the whole body has been read.
+
+A request is rejected when:
+
+- The request contains text items (`value`), or an item has both `value` and `file_content`.
+- There is more than one file item.
+- `file_content`, `file_type`, or `file_bytes` is missing, or `file_content` is not valid base64.
+- `file_type` is not a supported type.
+- `file_bytes` is not a positive whole number, or does not match the length of `file_content` (the file did not arrive complete).
+- The file is over the `stream=false` limit. Send it again with `stream=true`.
+- `effort` is not `medium` or `high`, or `identify_excluded_entities` is not `true` or `false`.
+- `policy_name` does not exist in your namespace.
+
+If the file cannot be read or masked after it has been accepted, the job ends as `FAILED` with the reason in `error_msg`, for example when a file is damaged.
