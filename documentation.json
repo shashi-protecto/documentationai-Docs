@@ -254,7 +254,7 @@
             ]
           },
           {
-            "group": "Text & File Masking APIs",
+            "group": "File Masking API",
             "icon": "file-text",
             "expandable": false,
             "pages": [
