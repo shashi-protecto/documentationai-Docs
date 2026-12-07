@@ -259,18 +259,6 @@
             "expandable": false,
             "pages": [
               {
-                "title": "Mask Text",
-                "path": "text-file-masking-apis/mask-text"
-              },
-              {
-                "title": "Mask Text (Async)",
-                "path": "text-file-masking-apis/mask-text-async"
-              },
-              {
-                "title": "Text Job Status",
-                "path": "text-file-masking-apis/text-job-status"
-              },
-              {
                 "title": "Mask File",
                 "path": "text-file-masking-apis/mask-file"
               },
@@ -876,15 +864,27 @@
     },
     {
       "source": "/file-masking-apis/mask-text-async",
-      "destination": "/text-file-masking-apis/mask-text-async"
+      "destination": "/async-apis/mask-async"
     },
     {
       "source": "/file-masking-apis/mask-text",
-      "destination": "/text-file-masking-apis/mask-text"
+      "destination": "/masking-apis/identify-and-mask"
     },
     {
       "source": "/file-masking-apis/text-job-status",
-      "destination": "/text-file-masking-apis/text-job-status"
+      "destination": "/async-apis/async-status"
+    },
+    {
+      "source": "/text-file-masking-apis/mask-text",
+      "destination": "/masking-apis/identify-and-mask"
+    },
+    {
+      "source": "/text-file-masking-apis/mask-text-async",
+      "destination": "/async-apis/mask-async"
+    },
+    {
+      "source": "/text-file-masking-apis/text-job-status",
+      "destination": "/async-apis/async-status"
     }
   ],
   "scripts": [

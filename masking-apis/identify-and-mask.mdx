@@ -18,15 +18,15 @@ Use this for **free-form text** where entity types are unknown in advance. Prote
 
 ## Request body
 
-<ParamField body="mask" param-type="array" required="true" deprecated="false">
+<ParamField body="mask" param-type="array" required="true" deprecated="false" show-location="true">
   List of free-form text inputs to analyze and mask.
 </ParamField>
 
-<ParamField body="mask[].value" param-type="string" required="true" deprecated="false">
+<ParamField body="mask[].value" param-type="string" required="true" deprecated="false" show-location="true">
   Free-form text containing potentially sensitive data.
 </ParamField>
 
-<Request show-lines="true" tabs="JSON,cURL,Python">
+<Request show-lines="true">
   ```json
   {
   "mask": [
@@ -68,7 +68,7 @@ Use this for **free-form text** where entity types are unknown in advance. Prote
   ```
 </Request>
 
-<Response show-lines="true" tabs={[]}>
+<Response show-lines="true">
   ```json
   {
     "data": [
@@ -202,10 +202,21 @@ Use this for **free-form text** where entity types are unknown in advance. Prote
   </Expandable>
 </ResponseField>
 
+## Mask Text options
+
+Place these optional fields at the top level of the request, next to `mask`, not inside its items. Both apply to every item in the request.
+
+<ParamField body="effort" param-type="string" required="false" deprecated="false" show-location="true" enum="medium,high">
+  Controls how thoroughly the API detects sensitive data. Defaults to `medium` and affects which entities are detected and masked in the response.
+</ParamField>
+
+<ParamField body="identify_excluded_entities" param-type="boolean" required="false" deprecated="false" show-location="true">
+  Controls whether the response reports entities excluded by the policy in `excluded_entities`. Defaults to `true`. Excluded entities remain unmasked regardless of this setting.
+</ParamField>
+
 ## Notes
 
 - Detection and masking behavior are entirely **policy-driven** — no entity types or token names are required in the request.
-
 - The exact tokenized output depends on the active policy.
+- For POC/Trial access, please contact us at [sales@protecto.ai](mailto:sales@protecto.ai).
 
-- For POC/Trial access, please contact us at sales@protecto.ai.
