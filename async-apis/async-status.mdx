@@ -32,7 +32,7 @@ Fetches the current status of an async job and returns the original input payloa
   ```
 
   ```bash
-  curl -X PUT https://protecto-trial.protecto.ai/api/vault/async-status \
+  curl -X PUT https://protecto-trial.protecto.ai/vault/async-status \
     -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
     -H "Content-Type: application/json" \
     -d '{
@@ -48,7 +48,7 @@ Fetches the current status of an async job and returns the original input payloa
   def poll_status(tracking_id, token, interval=30):
       while True:
           response = requests.put(
-              "https://protecto-trial.protecto.ai/api/vault/async-status",
+              "https://protecto-trial.protecto.ai/vault/async-status",
               headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
               json={"status": [{"tracking_id": tracking_id}]}
           )

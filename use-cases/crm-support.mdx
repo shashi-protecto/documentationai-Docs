@@ -27,7 +27,7 @@ This pattern shows you how to:
 
     <Request tabs="cURL,Python">
       ```bash
-      curl -X PUT https://protecto-trial.protecto.ai/api/vault/mask \
+      curl -X PUT https://protecto-trial.protecto.ai/vault/mask \
         -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
         -H "Content-Type: application/json" \
         -d '{
@@ -43,7 +43,7 @@ This pattern shows you how to:
       import requests
 
       response = requests.put(
-          "https://protecto-trial.protecto.ai/api/vault/mask",
+          "https://protecto-trial.protecto.ai/vault/mask",
           headers={
               "Authorization": "Bearer YOUR_AUTH_TOKEN",
               "Content-Type": "application/json"
@@ -113,7 +113,7 @@ This pattern shows you how to:
 
     <Request tabs="cURL,Python">
       ```bash
-      curl -X PUT https://protecto-trial.protecto.ai/api/vault/unmask \
+      curl -X PUT https://protecto-trial.protecto.ai/vault/unmask \
         -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
         -H "Content-Type: application/json" \
         -d '{
@@ -128,7 +128,7 @@ This pattern shows you how to:
 
       ```python
       response = requests.put(
-          "https://protecto-trial.protecto.ai/api/vault/unmask",
+          "https://protecto-trial.protecto.ai/vault/unmask",
           headers={
               "Authorization": "Bearer YOUR_AUTH_TOKEN",
               "Content-Type": "application/json"

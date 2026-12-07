@@ -43,7 +43,7 @@ To get the Authkey please contact [help@protecto.ai](mailto:help@protecto.ai)
   ```
 
   ```bash
-  curl -X PUT https://protecto-trial.protecto.ai/api/vault/unmask \
+  curl -X PUT https://protecto-trial.protecto.ai/vault/unmask \
     -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
     -H "Content-Type: application/json" \
     -d '{
@@ -60,7 +60,7 @@ To get the Authkey please contact [help@protecto.ai](mailto:help@protecto.ai)
   import requests
 
   response = requests.put(
-      "https://protecto-trial.protecto.ai/api/vault/unmask",
+      "https://protecto-trial.protecto.ai/vault/unmask",
       headers={
           "Authorization": "Bearer YOUR_AUTH_TOKEN",
           "Content-Type": "application/json"
@@ -109,4 +109,3 @@ To get the Authkey please contact [help@protecto.ai](mailto:help@protecto.ai)
 - `policy_name` is **optional**. If provided, unmasking uses that policy's metadata and permission rules. If omitted, the default namespace policy applies.
 - The policy must exist in your namespace. A missing policy name results in an authorization error.
 - See [Policies](/core-concepts/policies) for a conceptual overview of how policies govern unmasking behavior.
-

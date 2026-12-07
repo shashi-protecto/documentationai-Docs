@@ -19,7 +19,7 @@ The Unmask API also returns toxicity analysis for the **unmasked text**. This al
 ```
 
 ```bash
-curl -X PUT {baseurl}/api/vault/unmask \
+curl -X PUT {baseurl}/vault/unmask \
   -H "Authorization: Bearer <AUTH_TOKEN>" \
   -H "Content-Type: application/json; charset=utf-8" \
   -d '{
@@ -35,7 +35,7 @@ curl -X PUT {baseurl}/api/vault/unmask \
 import requests
 
 response = requests.put(
-    "{baseurl}/api/vault/unmask",
+    "{baseurl}/vault/unmask",
     headers={
         "Authorization": "Bearer <AUTH_TOKEN>",
         "Content-Type": "application/json"

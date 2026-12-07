@@ -22,21 +22,21 @@ To use this API, you need to send a PUT request to the following endpoint:
 
 ## Request body
 
-<ParamField body="mask" param-type="array" required="true" deprecated="false">
+<ParamField body="mask" param-type="array" required="true" deprecated="false" show-location="true">
   List of values to mask. Each item must include `value` and `token_name`.
 </ParamField>
 
-<ParamField body="mask[].value" param-type="string" required="true" deprecated="false">
+<ParamField body="mask[].value" param-type="string" required="true" deprecated="false" show-location="true">
   The raw sensitive value to mask.
 </ParamField>
 
-<ParamField body="mask[].token_name" param-type="string" required="true" deprecated="false">
+<ParamField body="mask[].token_name" param-type="string" required="true" deprecated="false" show-location="true">
   The token type to apply. Must be a supported token name (e.g., `Text Token`, `Numeric Token`, `Special Token`). See [Token Types](/supported-data-types/token-types) for the full list.
 </ParamField>
 
 ## Example
 
-<Request show-lines="true" tabs="JSON,cURL,Python">
+<Request show-lines="true">
   ```json
   {
     "mask": [
@@ -48,7 +48,7 @@ To use this API, you need to send a PUT request to the following endpoint:
   ```
 
   ```bash
-  curl -X PUT "{baseurl}/api/vault/mask" \
+  curl -X PUT "{baseurl}/vault/mask" \
     -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
     -H "Content-Type: application/json" \
     -d '{
@@ -64,7 +64,7 @@ To use this API, you need to send a PUT request to the following endpoint:
   import requests
 
   response = requests.put(
-      "{baseurl}/api/vault/mask",
+      "{baseurl}/vault/mask",
       headers={
           "Authorization": "Bearer YOUR_AUTH_TOKEN",
           "Content-Type": "application/json"
@@ -81,7 +81,7 @@ To use this API, you need to send a PUT request to the following endpoint:
   ```
 </Request>
 
-<Response show-lines="true" tabs={[]}>
+<Response show-lines="true">
   ```json
   {
     "data": [
@@ -98,8 +98,5 @@ To use this API, you need to send a PUT request to the following endpoint:
 ## Notes
 
 - Masking is **deterministic** — the same value with the same token type always produces the same token.
-
 - Token names are **case- and spelling-sensitive**. An invalid name returns a `token_name not defined` error.
-
 - See [Errors & Limits](/masking-apis/errors-limits) for the full list of error responses.
-

@@ -16,13 +16,13 @@ Submits a masking request for background processing. The request accepts the sam
 
 The request body uses the same structure as the synchronous [Mask API](/masking-apis/overview). You can use token-based, format-based, or auto-detect masking.
 
-<ParamField body="mask" param-type="array" required="true" deprecated="false">
+<ParamField body="mask" param-type="array" required="true" deprecated="false" show-location="true">
   List of values to mask. Same structure as the synchronous mask endpoint.
 
   ##
 </ParamField>
 
-<Request show-lines="true" tabs="JSON,cURL,Python">
+<Request show-lines="true">
   ```json
   {
     "mask": [
@@ -41,7 +41,7 @@ The request body uses the same structure as the synchronous [Mask API](/masking-
   ```
 
   ```bash
-  curl -X PUT https://protecto-trial.protecto.ai/api/vault/mask/async \
+  curl -X PUT https://protecto-trial.protecto.ai/vault/mask/async \
     -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
     -H "Content-Type: application/json" \
     -d '{
@@ -64,7 +64,7 @@ The request body uses the same structure as the synchronous [Mask API](/masking-
   import requests
 
   response = requests.put(
-      "https://protecto-trial.protecto.ai/api/vault/mask/async",
+      "https://protecto-trial.protecto.ai/vault/mask/async",
       headers={
           "Authorization": "Bearer YOUR_AUTH_TOKEN",
           "Content-Type": "application/json"
@@ -80,7 +80,7 @@ The request body uses the same structure as the synchronous [Mask API](/masking-
   ```
 </Request>
 
-<Response show-lines="true" tabs={[]}>
+<Response show-lines="true">
   ```json
   {
     "data": [
@@ -106,4 +106,3 @@ Use the `tracking_id` to poll the [Async Status](/async-apis/async-status) endpo
 <Callout kind="alert" collapsed="false">
   Payload validation errors may only surface as a `FAILED` status in the status response — not at submission time.
 </Callout>
-

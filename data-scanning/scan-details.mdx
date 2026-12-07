@@ -9,7 +9,7 @@ Fetches detailed PII detection results at the column level for a scanned object.
 
 | Method | Endpoint |
 |--------|----------|
-| `PUT` | `{baseurl}/api/vault/data-scan/objects/details` |
+| `PUT` | `{baseurl}/vault/data-scan/objects/details` |
 
 <Request tabs="JSON,cURL">
 ```json
@@ -23,7 +23,7 @@ Fetches detailed PII detection results at the column level for a scanned object.
 ```
 
 ```bash
-curl -X PUT {baseurl}/api/vault/data-scan/objects/details \
+curl -X PUT {baseurl}/vault/data-scan/objects/details \
   -H "Authorization: Bearer <AUTH_TOKEN>" \
   -H "Content-Type: application/json; charset=utf-8" \
   -d '{

@@ -38,7 +38,7 @@ Use this for **free-form text** where entity types are unknown in advance. Prote
   ```
 
   ```bash
-  curl -X PUT {baseurl}/api/vault/mask \
+  curl -X PUT {baseurl}/vault/mask \
     -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
     -H "Content-Type: application/json" \
     -d '{
@@ -54,7 +54,7 @@ Use this for **free-form text** where entity types are unknown in advance. Prote
   import requests
 
   response = requests.put(
-      "{baseurl}/api/vault/mask",
+      "{baseurl}/vault/mask",
       headers={
           "Authorization": "Bearer YOUR_AUTH_TOKEN",
           "Content-Type": "application/json"
@@ -219,4 +219,3 @@ Place these optional fields at the top level of the request, next to `mask`, not
 - Detection and masking behavior are entirely **policy-driven** — no entity types or token names are required in the request.
 - The exact tokenized output depends on the active policy.
 - For POC/Trial access, please contact us at [sales@protecto.ai](mailto:sales@protecto.ai).
-

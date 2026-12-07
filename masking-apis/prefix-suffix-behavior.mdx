@@ -56,7 +56,7 @@ Prefixes and suffixes are defined in **policy metadata**. To apply custom wrappe
   ```
 
   ```bash
-  curl -X PUT "{baseurl}/api/vault/mask" \
+  curl -X PUT "{baseurl}/vault/mask" \
     -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
     -H "Content-Type: application/json" \
     -d '{
@@ -72,7 +72,7 @@ Prefixes and suffixes are defined in **policy metadata**. To apply custom wrappe
   ```python
   import requests
 
-  url = "{baseurl}/api/vault/mask"
+  url = "{baseurl}/vault/mask"
 
   headers = {
       "Authorization": "Bearer YOUR_AUTH_TOKEN",

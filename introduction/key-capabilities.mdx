@@ -7,18 +7,18 @@ description: "Complete overview of Protecto's APIs — from core tokenization an
 
 | Capability | Description | Endpoint |
 |-----------|-------------|----------|
-| Mask with token | Mask values when you already know the data type | `PUT /api/vault/mask` |
-| Mask with format | Preserve structure like email, phone, URL | `PUT /api/vault/mask` |
-| Identify & mask | Auto-detect and mask all PII in text | `PUT /api/vault/mask` |
-| Unmask | Retrieve original values with authorization | `PUT /api/vault/unmask` |
+| Mask with token | Mask values when you already know the data type | `PUT /vault/mask` |
+| Mask with format | Preserve structure like email, phone, URL | `PUT /vault/mask` |
+| Identify & mask | Auto-detect and mask all PII in text | `PUT /vault/mask` |
+| Unmask | Retrieve original values with authorization | `PUT /vault/unmask` |
 
 ## Asynchronous processing
 
 | Capability | Description | Endpoint |
 |-----------|-------------|----------|
-| Async mask | Mask large payloads without blocking | `PUT /api/vault/mask/async` |
-| Async unmask | Bulk unmasking | `PUT /api/vault/umask/async` |
-| Status tracking | Track async job lifecycle | `PUT /api/vault/async-status` |
+| Async mask | Mask large payloads without blocking | `PUT /vault/mask/async` |
+| Async unmask | Bulk unmasking | `PUT /vault/umask/async` |
+| Status tracking | Track async job lifecycle | `PUT /vault/async-status` |
 
 ## Data discovery & governance
 

@@ -9,7 +9,7 @@ Returns **aggregated API usage counts** for a namespace, grouped by API type and
 
 | Method | Endpoint |
 |--------|----------|
-| `GET` | `{baseurl}/api/vault/reports/namespace-summary` |
+| `GET` | `{baseurl}/vault/reports/namespace-summary` |
 
 ## Query parameters
 
@@ -39,7 +39,7 @@ Returns **aggregated API usage counts** for a namespace, grouped by API type and
 ```
 
 ```bash
-curl -X GET "{baseurl}/api/vault/reports/namespace-summary?namespace=production&start_date=2024-05-01&end_date=2024-05-31" \
+curl -X GET "{baseurl}/vault/reports/namespace-summary?namespace=production&start_date=2024-05-01&end_date=2024-05-31" \
   -H "Authorization: Bearer <ADMIN_USER_AUTH_KEY>"
 ```
 
@@ -47,7 +47,7 @@ curl -X GET "{baseurl}/api/vault/reports/namespace-summary?namespace=production&
 import requests
 
 response = requests.get(
-    "{baseurl}/api/vault/reports/namespace-summary",
+    "{baseurl}/vault/reports/namespace-summary",
     headers={
         "Authorization": "Bearer <ADMIN_USER_AUTH_KEY>"
     },

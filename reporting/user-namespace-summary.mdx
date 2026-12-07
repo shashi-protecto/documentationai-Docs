@@ -8,9 +8,9 @@ Returns **API usage per user** within a namespace over a given time range. Use t
 
 ## Endpoint
 
-| Method | Endpoint                                              |
-| ------ | ----------------------------------------------------- |
-| `GET`  | `{baseurl}/api/vault/reports/namespace-users-summary` |
+| Method | Endpoint                                          |
+| ------ | ------------------------------------------------- |
+| `GET`  | `{baseurl}/vault/reports/namespace-users-summary` |
 
 ## Query parameters
 
@@ -40,7 +40,7 @@ Returns **API usage per user** within a namespace over a given time range. Use t
   ```
 
   ```bash
-  curl -X GET "{baseurl}/api/vault/reports/namespace-users-summary?namespace=production&start_date=2024-05-21&end_date=2024-05-22" \
+  curl -X GET "{baseurl}/vault/reports/namespace-users-summary?namespace=production&start_date=2024-05-21&end_date=2024-05-22" \
     -H "Authorization: Bearer <ADMIN_USER_AUTH_KEY>"
   ```
 
@@ -48,7 +48,7 @@ Returns **API usage per user** within a namespace over a given time range. Use t
   import requests
 
   response = requests.get(
-      "{baseurl}/api/vault/reports/namespace-users-summary",
+      "{baseurl}/vault/reports/namespace-users-summary",
       headers={
           "Authorization": "Bearer <ADMIN_USER_AUTH_KEY>"
       },

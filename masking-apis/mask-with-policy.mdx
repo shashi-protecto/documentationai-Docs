@@ -18,19 +18,19 @@ Use this when masking behavior must follow **policy-defined metadata** — such 
 
 ## Request body
 
-<ParamField body="policy_name" param-type="string" required="true" deprecated="false">
+<ParamField body="policy_name" param-type="string" required="true" deprecated="false" show-location="true">
   The name of the policy to apply. The policy must exist in your namespace. If omitted, the default namespace policy applies.
 </ParamField>
 
-<ParamField body="mask" param-type="array" required="true" deprecated="false">
+<ParamField body="mask" param-type="array" required="true" deprecated="false" show-location="true">
   List of free-form text inputs to mask under the specified policy.
 </ParamField>
 
-<ParamField body="mask[].value" param-type="string" required="true" deprecated="false">
+<ParamField body="mask[].value" param-type="string" required="true" deprecated="false" show-location="true">
   Free-form text to mask.
 </ParamField>
 
-<Request show-lines="true" tabs="JSON,cURL,Python">
+<Request show-lines="true">
   ```json
   {
     "policy_name": "Anonymization-policy-1",
@@ -43,7 +43,7 @@ Use this when masking behavior must follow **policy-defined metadata** — such 
   ```
 
   ```bash
-  curl -X PUT https://protecto-trial.protecto.ai/api/vault/mask \
+  curl -X PUT https://protecto-trial.protecto.ai/vault/mask \
     -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
     -H "Content-Type: application/json" \
     -d '{
@@ -60,7 +60,7 @@ Use this when masking behavior must follow **policy-defined metadata** — such 
   import requests
 
   response = requests.put(
-      "https://protecto-trial.protecto.ai/api/vault/mask",
+      "https://protecto-trial.protecto.ai/vault/mask",
       headers={
           "Authorization": "Bearer YOUR_AUTH_TOKEN",
           "Content-Type": "application/json"
@@ -75,7 +75,7 @@ Use this when masking behavior must follow **policy-defined metadata** — such 
   ```
 </Request>
 
-<Response show-lines="true" tabs={[]}>
+<Response show-lines="true">
   ```json
   {
     "data": [
@@ -167,10 +167,6 @@ Use this when masking behavior must follow **policy-defined metadata** — such 
 ## Notes
 
 - `policy_name` is explicitly supported for auto-detect masking.
-
 - Policies control which entity types are detected, how values are tokenized, and whether unmasking is permitted.
-
 - Changing a policy updates behavior for all future requests using that policy name — without changing client code.
-
 - See [Policies](/core-concepts/policies) for a conceptual overview, and [Policy Management](/policy-management/overview) for admin operations.\\
-

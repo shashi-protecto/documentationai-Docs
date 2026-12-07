@@ -30,7 +30,7 @@ To get the Authkey please contact [help@protecto.ai](mailto:help@protecto.ai)
 
 <Request show-lines="true" tabs="JSON,cURL,Python">
   ```bash
-  curl -X PUT {baseurl}/api/vault/unmask \
+  curl -X PUT {baseurl}/vault/unmask \
     -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
     -H "Content-Type: application/json" \
     -d '{
@@ -46,7 +46,7 @@ To get the Authkey please contact [help@protecto.ai](mailto:help@protecto.ai)
   import requests
 
   response = requests.put(
-      "{baseurl}/api/vault/unmask",
+      "{baseurl}/vault/unmask",
       headers={
           "Authorization": "Bearer YOUR_AUTH_TOKEN",
           "Content-Type": "application/json"
@@ -64,7 +64,7 @@ To get the Authkey please contact [help@protecto.ai](mailto:help@protecto.ai)
 
   ```javascript
   const response = await fetch(
-    "{baseurl}/api/vault/unmask",
+    "{baseurl}/vault/unmask",
     {
       method: "PUT",
       headers: {

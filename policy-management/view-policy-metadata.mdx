@@ -10,7 +10,7 @@ Retrieves entity-level metadata for a specific policy, showing which entities ar
 
 | Method | Endpoint                                                          |
 | ------ | ----------------------------------------------------------------- |
-| `GET`  | `{baseurl}/api/vault/metadata/personal-data-entities/list` |
+| `GET`  | `{baseurl}/vault/metadata/personal-data-entities/list` |
 
 ## Query parameters
 
@@ -24,7 +24,7 @@ Retrieves entity-level metadata for a specific policy, showing which entities ar
 
 <Request show-lines="true" tabs={[]}>
   ```bash
-  curl -X GET "{baseurl}/api/vault/metadata/personal-data-entities/list?policy_name=customer-support-policy" \
+  curl -X GET "{baseurl}/vault/metadata/personal-data-entities/list?policy_name=customer-support-policy" \
     -H "Authorization: Bearer <NAMESPACE_ADMIN_API_KEY>"
   ```
 </Request>

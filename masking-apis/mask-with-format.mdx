@@ -53,7 +53,7 @@ Use this when the **structure of the value must be preserved**, such as punctuat
   ```
 
   ```bash
-  curl -X PUT https://protecto-trial.protecto.ai/api/vault/mask \
+  curl -X PUT https://protecto-trial.protecto.ai/vault/mask \
     -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
     -H "Content-Type: application/json" \
     -d '{
@@ -76,7 +76,7 @@ Use this when the **structure of the value must be preserved**, such as punctuat
   import requests
 
   response = requests.put(
-      "https://protecto-trial.protecto.ai/api/vault/mask",
+      "https://protecto-trial.protecto.ai/vault/mask",
       headers={
           "Authorization": "Bearer YOUR_AUTH_TOKEN",
           "Content-Type": "application/json"

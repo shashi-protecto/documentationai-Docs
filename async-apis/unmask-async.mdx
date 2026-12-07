@@ -34,7 +34,7 @@ Submits an unmask request for background processing. Returns a `tracking_id` imm
   ```
 
   ```bash
-  curl -X PUT https://protecto-trial.protecto.ai/api/vault/unmask/async \
+  curl -X PUT https://protecto-trial.protecto.ai/vault/unmask/async \
     -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
     -H "Content-Type: application/json" \
     -d '{
@@ -48,7 +48,7 @@ Submits an unmask request for background processing. Returns a `tracking_id` imm
   import requests
 
   response = requests.put(
-      "https://protecto-trial.protecto.ai/api/vault/unmask/async",
+      "https://protecto-trial.protecto.ai/vault/unmask/async",
       headers={
           "Authorization": "Bearer YOUR_AUTH_TOKEN",
           "Content-Type": "application/json"

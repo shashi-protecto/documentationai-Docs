@@ -28,7 +28,7 @@ Once written, logs are hard to clean up. This pattern shows you how to **mask se
 
     <Request tabs="cURL,Python">
       ```bash
-      curl -X PUT https://protecto-trial.protecto.ai/api/vault/mask \
+      curl -X PUT https://protecto-trial.protecto.ai/vault/mask \
         -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
         -H "Content-Type: application/json" \
         -d '{
@@ -46,7 +46,7 @@ Once written, logs are hard to clean up. This pattern shows you how to **mask se
       log_line = "[AUTH] User John Doe (john.doe@example.com) failed login on 15/8/2010 from IP 10.2.4.9"
 
       response = requests.put(
-          "https://protecto-trial.protecto.ai/api/vault/mask",
+          "https://protecto-trial.protecto.ai/vault/mask",
           headers={
               "Authorization": "Bearer YOUR_AUTH_TOKEN",
               "Content-Type": "application/json"
@@ -95,7 +95,7 @@ Once written, logs are hard to clean up. This pattern shows you how to **mask se
 
     <Request tabs="cURL,Python">
       ```bash
-      curl -X PUT https://protecto-trial.protecto.ai/api/vault/unmask \
+      curl -X PUT https://protecto-trial.protecto.ai/vault/unmask \
         -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
         -H "Content-Type: application/json" \
         -d '{
@@ -109,7 +109,7 @@ Once written, logs are hard to clean up. This pattern shows you how to **mask se
 
       ```python
       response = requests.put(
-          "https://protecto-trial.protecto.ai/api/vault/unmask",
+          "https://protecto-trial.protecto.ai/vault/unmask",
           headers={
               "Authorization": "Bearer YOUR_AUTH_TOKEN",
               "Content-Type": "application/json"
